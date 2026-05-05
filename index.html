@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>StudyAI Ultimate</title>
+
+<style>
+body {
+    font-family: Arial;
+    margin:0;
+    background: linear-gradient(135deg,#667eea,#764ba2);
+    color:white;
+    text-align:center;
+}
+
+.container {
+    width:420px;
+    margin:20px auto;
+    background:white;
+    color:black;
+    padding:20px;
+    border-radius:15px;
+}
+
+select,button {
+    width:90%;
+    padding:10px;
+    margin:5px;
+    font-size:14px;
+}
+
+.card {
+    background:#f4f4f4;
+    padding:10px;
+    border-radius:10px;
+    margin-top:10px;
+}
+
+img {
+    width:100%;
+    border-radius:10px;
+}
+
+.score {
+    font-size:20px;
+    font-weight:bold;
+}
+
+.badge {
+    background:#4facfe;
+    color:white;
+    padding:5px;
+    border-radius:10px;
+    display:inline-block;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🚀 StudyAI Ultimate</h1>
+
+<div class="container">
+
+<h3>📊 Dashboard</h3>
+<p>🏆 Puan: <span id="puan">0</span></p>
+<p>🎖 Seviye: <span id="level">Başlangıç</span></p>
+<p class="badge" id="rozet">Yeni Öğrenci</p>
+
+<hr>
+
+<h3>📚 Sınıf Seç</h3>
+<select id="sinif">
+<option>8</option>
+<option>9</option>
+<option>10</option>
+<option>11</option>
+<option>12</option>
+</select>
+
+<h3>📖 Konu Seç</h3>
+<select id="konu">
+<option value="mat">Matematik</option>
+<option value="fen">Fen</option>
+<option value="turk">Türkçe</option>
+</select>
+
+<button onclick="basla()">Konu Aç</button>
+
+<div id="content"></div>
+
+<h3>❓ Quiz</h3>
+<p id="soru"></p>
+
+<button onclick="cevap(true)">A (Doğru)</button>
+<button onclick="cevap(false)">B (Yanlış)</button>
+
+</div>
+
+<audio id="ok" src="https://www.soundjay.com/buttons/sounds/button-3.mp3"></audio>
+<audio id="no" src="https://www.soundjay.com/buttons/sounds/button-10.mp3"></audio>
+
+<script>
+
+let puan = localStorage.getItem("puan") || 0;
+puan = parseInt(puan);
+
+function update(){
+
+document.getElementById("puan").innerText = puan;
+
+let level = "Başlangıç";
+let rozet = "Yeni Öğrenci";
+
+if(puan >= 30){ level = "Orta"; rozet="Çalışkan"; }
+if(puan >= 70){ level = "Uzman"; rozet="Efsane 🔥"; }
+
+document.getElementById("level").innerText = level;
+document.getElementById("rozet").innerText = rozet;
+
+localStorage.setItem("puan", puan);
+}
+
+function basla(){
+
+let konu = document.getElementById("konu").value;
+let html = "";
+
+if(konu=="mat"){
+html = `
+<div class="card">
+<h2>📐 Matematik</h2>
+<p>Denklemler bilinmeyeni bulur.</p>
+<img src="https://upload.wikimedia.org/wikipedia/commons/3/3a/Linear_equation_graph.png">
+</div>`;
+document.getElementById("soru").innerText = "2x = 10 ise x kaçtır?";
+}
+
+if(konu=="fen"){
+html = `
+<div class="card">
+<h2>🧬 Fen</h2>
+<p>Hücre canlıların temel birimidir.</p>
+<img src="https://upload.wikimedia.org/wikipedia/commons/3/3f/Animal_cell_structure.png">
+</div>`;
+document.getElementById("soru").innerText = "Enerji üretim organeli nedir?";
+}
+
+if(konu=="turk"){
+html = `
+<div class="card">
+<h2>📖 Türkçe</h2>
+<p>Paragraf düşünce birimidir.</p>
+<img src="https://upload.wikimedia.org/wikipedia/commons/6/6a/Books.jpg">
+</div>`;
+document.getElementById("soru").innerText = "Paragraf neyi anlatır?";
+}
+
+document.getElementById("content").innerHTML = html;
+}
+
+function cevap(dogru){
+
+if(dogru){
+puan += 10;
+document.getElementById("ok").play();
+document.body.style.background="green";
+}else{
+puan -= 5;
+document.getElementById("no").play();
+document.body.style.background="red";
+}
+
+setTimeout(()=>{
+document.body.style.background="linear-gradient(135deg,#667eea,#764ba2)";
+},400);
+
+update();
+}
+
+update();
+
+</script>
+
+</body>
+</html>
